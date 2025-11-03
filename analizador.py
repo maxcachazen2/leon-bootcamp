@@ -5,8 +5,9 @@ from pathlib import Path
 def analizar_archivo(ruta):
     archivo = Path(ruta)
     if not archivo.exists():
-        print(f"❌ El archivo '{ruta}' no existe.")
-        return
+        # Enviar el error a stderr y salir con código 1
+        sys.stderr.write(f"❌ El archivo '{ruta}' no existe.\n")
+        sys.exit(1)
 
     contenido = archivo.read_text(errors='ignore')
     lineas = contenido.count('\n') + 1
@@ -20,7 +21,9 @@ def analizar_archivo(ruta):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Uso: python analizador.py <archivo.txt>")
+        sys.stderr.write("Uso: python analizador.py <archivo.txt>\n")
+        sys.exit(1)
     else:
         analizar_archivo(sys.argv[1])
+
 
